@@ -1,26 +1,219 @@
+/* Google Inter Font - must be first */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
 @import "tailwindcss";
 
+/* DraftKings Dark Theme */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --dk-bg: #0b0f14;
+  --dk-panel: #111827;
+  --dk-green: #00d632;
+  --dk-green-dark: #00a828;
+  --dk-border: #1f2937;
+  --dk-text: #f9fafb;
+  --dk-text-muted: #9ca3af;
+  --dk-gold: #fbbf24;
+  --dk-silver: #9ca3af;
+  --dk-bronze: #d97706;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-dk-bg: var(--dk-bg);
+  --color-dk-panel: var(--dk-panel);
+  --color-dk-green: var(--dk-green);
+  --color-dk-green-dark: var(--dk-green-dark);
+  --color-dk-border: var(--dk-border);
+  --color-dk-text: var(--dk-text);
+  --color-dk-text-muted: var(--dk-text-muted);
+  --color-dk-gold: var(--dk-gold);
+  --color-dk-silver: var(--dk-silver);
+  --color-dk-bronze: var(--dk-bronze);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--dk-bg);
+  color: var(--dk-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+/* Utility class for tabular numbers */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbar styling for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--dk-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--dk-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #374151;
+}
+
+/* ===== ANIMATIONS ===== */
+
+/* Fade in animation for page content */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 5px var(--dk-green), 0 0 10px rgba(0, 214, 50, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 15px var(--dk-green), 0 0 25px rgba(0, 214, 50, 0.5);
+  }
+}
+
+@keyframes pulseGlow {
+
+  0%,
+  100% {
+    text-shadow: 0 0 5px var(--dk-green), 0 0 10px rgba(0, 214, 50, 0.5);
+  }
+
+  50% {
+    text-shadow: 0 0 10px var(--dk-green), 0 0 20px rgba(0, 214, 50, 0.7);
+  }
+}
+
+@keyframes goldGlow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.3), 0 0 20px rgba(251, 191, 36, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.5), 0 0 40px rgba(251, 191, 36, 0.3);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.animate-gold-glow {
+  animation: goldGlow 2s ease-in-out infinite;
+}
+
+.text-glow-green {
+  text-shadow: 0 0 10px var(--dk-green), 0 0 20px rgba(0, 214, 50, 0.5);
+}
+
+.text-glow-gold {
+  text-shadow: 0 0 10px var(--dk-gold), 0 0 20px rgba(251, 191, 36, 0.5);
+}
+
+/* Stagger delays for list items */
+.stagger-1 {
+  animation-delay: 0.05s;
+}
+
+.stagger-2 {
+  animation-delay: 0.1s;
+}
+
+.stagger-3 {
+  animation-delay: 0.15s;
+}
+
+.stagger-4 {
+  animation-delay: 0.2s;
+}
+
+.stagger-5 {
+  animation-delay: 0.25s;
+}
+
+.stagger-6 {
+  animation-delay: 0.3s;
+}
+
+/* Enhanced hover transitions */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.hover-scale {
+  transition: transform 0.15s ease;
+}
+
+.hover-scale:hover {
+  transform: scale(1.02);
+}
+
+/* Table row cursor and selection */
+tr.clickable-row {
+  cursor: pointer;
+}
+
+tr.clickable-row:hover td {
+  background: rgba(0, 214, 50, 0.08);
+}
+
+/* Gradient text effect */
+.gradient-text {
+  background: linear-gradient(135deg, var(--dk-green) 0%, #4ade80 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }

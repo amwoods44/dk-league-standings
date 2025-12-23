@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0b0f14"/>
+      <stop offset="100%" style="stop-color:#1a1f2e"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00d632"/>
+      <stop offset="100%" style="stop-color:#00a828"/>
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="32" height="32" rx="6" fill="url(#bg)"/>
+  <!-- Border -->
+  <rect x="1" y="1" width="30" height="30" rx="5" fill="none" stroke="#00d632" stroke-width="1.5" opacity="0.6"/>
+  <!-- DK Text -->
+  <text x="16" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="14" fill="url(#green)">DK</text>
+  <!-- Crown accent -->
+  <path d="M10 8 L12 11 L14 8 L16 11 L18 8 L20 11 L22 8 L22 12 L10 12 Z" fill="#fbbf24" opacity="0.9"/>
+</svg>
